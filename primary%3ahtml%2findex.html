@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lunch Date?</title>
+<style>
+body{font-family:Arial,sans-serif;text-align:center;background:#ffeef2;margin:0;padding:30px;overflow:hidden;}
+.container{max-width:500px;margin:auto;position:relative;}
+img{width:100%;max-width:380px;border-radius:15px;box-shadow:0 8px 20px rgba(0,0,0,0.25);}
+button{padding:14px 28px;font-size:18px;border:none;border-radius:10px;cursor:pointer;margin:10px;}
+#yes{background:#ff3b6b;color:white;}
+#no{background:#777;color:white;position:absolute;}
+.heart{position:fixed;bottom:-10px;color:red;font-size:18px;animation:rise 4s linear infinite;}
+@keyframes rise{0%{transform:translateY(0);opacity:1;}100%{transform:translateY(-100vh);opacity:0;}}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Will You Be My Lunch Date? ❤️</h1>
+  <img src="https://drive.google.com/uc?export=view&id=1soLdVKeqKu0Ulnr-aSLzjnU8OlmibwI2">
+  <br><br>
+  <button id="yes">YES ❤️</button>
+  <button id="no">NO 😅</button>
+</div>
+<script>
+document.getElementById("yes").onclick = function(){
+  window.location.href = "https://wa.me/917904597870?text=I%20accept%20the%20lunch%20date%20😊";
+}
+
+const noBtn = document.getElementById("no");
+function moveButton(){
+  const x = Math.random() * (window.innerWidth - 100);  // ✅ fixed
+  const y = Math.random() * (window.innerHeight - 50);  // ✅ fixed
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+noBtn.addEventListener("mouseenter", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (12 + Math.random() * 20) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 4000);
+}
+setInterval(createHeart, 300);
+</script>
+</body>
+</html>
